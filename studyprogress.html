@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NCERT Class 11 & 12 Study Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-main: #f7f2ff;
+      --bg-card: #ffffff;
+      --purple: #7b2ff7;
+      --purple-dark: #5b1bbd;
+      --purple-light: #e2d4ff;
+      --pink: #ff4f9a;
+      --pink-dark: #d63a7a;
+      --pink-light: #ffd2e6;
+      --text-main: #2a1b3d;
+      --text-muted: #7a7690;
+      --border-soft: #e5ddff;
+      --shadow-soft: 0 18px 35px rgba(54, 29, 95, 0.12);
+      --radius-card: 18px;
+      --radius-pill: 999px;
+      --transition-fast: 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #ffe0f2 0, #f7f2ff 40%, #f5f4ff 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 12px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1080px;
+      background: linear-gradient(135deg, rgba(123, 47, 247, 0.12), rgba(255, 79, 154, 0.12));
+      border-radius: 24px;
+      padding: 18px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 24px 55px rgba(37, 9, 71, 0.2);
+    }
+
+    @media (min-width: 720px) {
+      .app-shell {
+        padding: 26px;
+      }
+    }
+
+    .inner-container {
+      background: #fdfbff;
+      border-radius: 20px;
+      padding: 20px 16px 18px;
+    }
+
+    @media (min-width: 720px) {
+      .inner-container {
+        padding: 24px 22px 22px;
+      }
+    }
+
+    .dashboard {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 18px 16px 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dashboard::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top right, rgba(255, 79, 154, 0.24), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(123, 47, 247, 0.2), transparent 55%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .dashboard-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .dashboard-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+
+    .dashboard-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #210b3a;
+    }
+
+    .dashboard-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .dashboard-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .progress-wrapper {
+      width: 100%;
+      background: #f4ecff;
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: inset 0 0 0 1px rgba(123, 47, 247, 0.12);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: linear-gradient(90deg, #ebe2ff, #ffe1f1);
+      position: relative;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      box-shadow: 0 6px 16px rgba(219, 80, 167, 0.45);
+      transition: width 0.32s ease-out;
+    }
+
+    .progress-label {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .progress-label span strong {
+      color: var(--purple-dark);
+      font-weight: 600;
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      transition: background var(--transition-fast), color var(--transition-fast),
+        box-shadow var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-filter {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--purple-dark);
+      border: 1px solid rgba(123, 47, 247, 0.15);
+    }
+
+    .btn-filter span.icon {
+      font-size: 1rem;
+    }
+
+    .btn-filter:hover {
+      background: #f8e8ff;
+      box-shadow: 0 10px 20px rgba(123, 47, 247, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .btn-filter.active {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 12px 28px rgba(255, 79, 154, 0.5);
+    }
+
+    .btn-filter.active span.icon {
+      opacity: 0.9;
+    }
+
+    .layout-main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .class-subject-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .class-subject-row {
+        flex-direction: row;
+        gap: 16px;
+      }
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 12px 12px 10px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--purple-dark);
+    }
+
+    .panel-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .class-buttons,
+    .subject-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-class {
+      background: #f4ecff;
+      color: var(--purple-dark);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      font-size: 0.85rem;
+    }
+
+    .btn-class:hover {
+      background: #ece0ff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(123, 47, 247, 0.18);
+    }
+
+    .btn-class.active {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 12px 26px rgba(219, 80, 167, 0.45);
+    }
+
+    .btn-subject {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(123, 47, 247, 0.18);
+      background: #fff7fc;
+      color: var(--text-main);
+      font-size: 0.83rem;
+    }
+
+    .btn-subject .subject-initial {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--purple-light), var(--pink-light));
+      color: #4a165f;
+    }
+
+    .btn-subject:hover {
+      background: #ffe5f3;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(255, 79, 154, 0.2);
+    }
+
+    .btn-subject.active {
+      background: linear-gradient(135deg, var(--pink), var(--purple));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 10px 24px rgba(255, 79, 154, 0.45);
+    }
+
+    .btn-subject.active .subject-initial {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .chapters-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 14px 12px 10px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+      max-height: 420px;
+    }
+
+    @media (min-width: 720px) {
+      .chapters-panel {
+        padding: 16px 14px 12px;
+      }
+    }
+
+    .chapters-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chapters-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .chapters-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .chapters-list {
+      margin-top: 6px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .chapters-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chapters-list::-webkit-scrollbar-track {
+      background: #f6efff;
+      border-radius: 999px;
+    }
+
+    .chapters-list::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--purple), var(--pink));
+      border-radius: 999px;
+    }
+
+    .chapter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 9px;
+      margin-bottom: 6px;
+      border-radius: 12px;
+      background: #fbf8ff;
+      border: 1px solid rgba(123, 47, 247, 0.12);
+      cursor: pointer;
+      transition: background var(--transition-fast), box-shadow var(--transition-fast),
+        transform var(--transition-fast), border-color var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    .chapter-row:hover {
+      background: #f8f0ff;
+      box-shadow: 0 10px 22px rgba(82, 40, 132, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .chapter-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-width: 78%;
+    }
+
+    .chapter-title {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .chapter-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .chapter-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: #fff2f8;
+      color: var(--pink-dark);
+      border: 1px solid rgba(255, 79, 154, 0.25);
+    }
+
+    .status-pill.completed {
+      background: #ecfbf3;
+      color: #15803d;
+      border-color: rgba(22, 163, 74, 0.25);
+    }
+
+    .custom-checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid #ccb7ff;
+      background: #fff;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition-fast), border-color var(--transition-fast),
+        box-shadow var(--transition-fast), transform var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .custom-checkbox::after {
+      content: "";
+      width: 10px;
+      height: 6px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) scale(0.5);
+      opacity: 0;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .custom-checkbox.completed {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(219, 80, 167, 0.48);
+      transform: translateY(-1px);
+    }
+
+    .custom-checkbox.completed::after {
+      opacity: 1;
+      transform: rotate(-45deg) scale(1);
+    }
+
+    .chapter-row.completed {
+      background: #f2fff7;
+      border-color: rgba(16, 185, 129, 0.28);
+      opacity: 0.94;
+    }
+
+    .chapter-row.completed .chapter-title {
+      text-decoration: line-through;
+      color: #166534;
+    }
+
+    .chapter-row.completed .chapter-sub {
+      color: #22c55e;
+    }
+
+    .empty-state {
+      padding: 18px 10px 12px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .empty-state span {
+      display: block;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    @media (max-width: 480px) {
+      .dashboard {
+        padding: 16px 12px 14px;
+      }
+
+      .dashboard-title {
+        font-size: 1.15rem;
+      }
+
+      .chapter-title {
+        font-size: 0.83rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell" aria-label="NCERT Study Progress Tracker">
+    <div class="inner-container">
+      <section class="dashboard" aria-label="Overall progress dashboard">
+        <div class="dashboard-content">
+          <header class="dashboard-header">
+            <h1 class="dashboard-title">NCERT Class 11 &amp; 12 Study Tracker</h1>
+            <p class="dashboard-subtitle">
+              Track your progress in Maths, Physics, Chemistry and Biology across both classes in one clean dashboard.
+            </p>
+          </header>
+
+          <div class="dashboard-metrics">
+            <div class="progress-wrapper" aria-label="Overall progress">
+              <div class="progress-track">
+                <div class="progress-bar" id="globalProgressBar"></div>
+              </div>
+              <div class="progress-label">
+                <span id="progressText"><strong>0%</strong> complete</span>
+                <span id="progressCounts">Completed 0 of 0 chapters</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-actions" aria-label="Progress filters">
+            <button class="btn btn-filter" id="filterCompletedBtn" type="button">
+              <span class="icon">✔</span>
+              <span>Show Completed Chapters</span>
+            </button>
+            <button class="btn btn-filter" id="filterPendingBtn" type="button">
+              <span class="icon">⏳</span>
+              <span>Show Pending Chapters</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="layout-main" aria-label="Subject and chapters layout">
+        <div class="class-subject-row">
+          <section class="panel" aria-label="Class and subject selection">
+            <header class="panel-header">
+              <div>
+                <h2 class="panel-title">Choose Class &amp; Subject</h2>
+                <p class="panel-subtitle">Switch between Class 11 and 12, then pick a subject.</p>
+              </div>
+            </header>
+
+            <div>
+              <p class="panel-subtitle">Class</p>
+              <div class="class-buttons" role="tablist" aria-label="Class selection">
+                <button
+                  class="btn btn-class active"
+                  type="button"
+                  data-class="11"
+                  id="class11Btn"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Class 11
+                </button>
+                <button
+                  class="btn btn-class"
+                  type="button"
+                  data-class="12"
+                  id="class12Btn"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Class 12
+                </button>
+              </div>
+            </div>
+
+            <div style="margin-top: 10px;">
+              <p class="panel-subtitle">Subject</p>
+              <div class="subject-buttons" role="tablist" aria-label="Subject selection">
+                <button
+                  class="btn btn-subject active"
+                  type="button"
+                  data-subject="Math"
+                  id="subjectMathBtn"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  <span class="subject-initial">M</span>
+                  <span>Math</span>
+                </button>
+                <button
+                  class="btn btn-subject"
+                  type="button"
+                  data-subject="Physics"
+                  id="subjectPhysicsBtn"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="subject-initial">P</span>
+                  <span>Physics</span>
+                </button>
+                <button
+                  class="btn btn-subject"
+                  type="button"
+                  data-subject="Chemistry"
+                  id="subjectChemistryBtn"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="subject-initial">C</span>
+                  <span>Chemistry</span>
+                </button>
+                <button
+                  class="btn btn-subject"
+                  type="button"
+                  data-subject="Biology"
+                  id="subjectBiologyBtn"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  <span class="subject-initial">B</span>
+                  <span>Biology</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="chapters-panel" aria-label="Chapters list">
+            <header class="chapters-header">
+              <div>
+                <h2 class="chapters-title" id="chaptersTitle">Class 11 · Math</h2>
+                <p class="chapters-meta" id="chaptersMeta">0 chapters · 0 completed</p>
+              </div>
+            </header>
+
+            <div class="chapters-list" id="chaptersList" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // =======================
+    // USER: Chapter data for Class 11 & 12 from your Word file
+    // Modify names here if needed; keep the structure:
+    // NCERT_DATA[class][subject] = [ "Chapter name", ... ]
+    // =======================
+    const NCERT_DATA = {
+      "11": {
+        Math: [
+          "Sets",
+          "Relations and Functions",
+          "Trigonometric Functions",
+          "Principle of Mathematical Induction",
+          "Complex Numbers and Quadratic Equations",
+          "Linear Inequalities",
+          "Permutations and Combinations",
+          "Binomial Theorem",
+          "Sequences and Series",
+          "Straight Lines",
+          "Conic Sections",
+          "Introduction to Three Dimensional Geometry",
+          "Limits and Derivatives",
+          "Mathematical Reasoning",
+          "Statistics",
+          "Probability"
+        ],
+        Physics: [
+          "Physical World and Measurement",
+          "Kinematics",
+          "Laws of Motion",
+          "Work, Energy and Power",
+          "Motion of System of Particles and Rigid Body",
+          "Gravitation",
+          "Properties of Bulk Matter",
+          "Thermodynamics",
+          "Behaviour of Perfect Gas and Kinetic Theory",
+          "Oscillations and Waves"
+        ],
+        Chemistry: [
+          "Some Basic Concepts of Chemistry",
+          "Structure of Atom",
+          "Classification of Elements and Periodicity in Properties",
+          "Chemical Bonding and Molecular Structure",
+          "States of Matter",
+          "Thermodynamics",
+          "Equilibrium",
+          "Redox Reactions",
+          "Hydrogen",
+          "The s-Block Elements",
+          "Some p-Block Elements",
+          "Organic Chemistry -- Basic Principles and Techniques",
+          "Hydrocarbons",
+          "Environmental Chemistry"
+        ],
+        Biology: [
+          "The Living World",
+          "Biological Classification",
+          "Plant Kingdom",
+          "Animal Kingdom",
+          "Morphology of Flowering Plants",
+          "Anatomy of Flowering Plants",
+          "Structural Organisation in Animals",
+          "Cell: The Unit of Life",
+          "Biomolecules",
+          "Cell Cycle and Cell Division",
+          "Transport in Plants",
+          "Mineral Nutrition",
+          "Photosynthesis in Higher Plants",
+          "Respiration in Plants",
+          "Plant Growth and Development",
+          "Digestion and Absorption",
+          "Breathing and Exchange of Gases",
+          "Body Fluids and Circulation",
+          "Excretory Products and their Elimination",
+          "Locomotion and Movement",
+          "Neural Control and Coordination",
+          "Chemical Coordination and Integration"
+        ]
+      },
+      "12": {
+        Math: [
+          "Relations and Functions",
+          "Inverse Trigonometric Functions",
+          "Matrices",
+          "Determinants",
+          "Continuity and Differentiability",
+          "Applications of Derivatives",
+          "Integrals",
+          "Applications of Integrals",
+          "Differential Equations",
+          "Vector Algebra",
+          "Three Dimensional Geometry",
+          "Linear Programming",
+          "Probability"
+        ],
+        Physics: [
+          "Electrostatics",
+          "Current Electricity",
+          "Magnetic Effects of Current and Magnetism",
+          "Electromagnetic Induction and Alternating Currents",
+          "Electromagnetic Waves",
+          "Optics",
+          "Dual Nature of Radiation and Matter",
+          "Atoms and Nuclei",
+          "Electronic Devices"
+        ],
+        Chemistry: [
+          "Solid State",
+          "Solutions",
+          "Electrochemistry",
+          "Chemical Kinetics",
+          "Surface Chemistry",
+          "General Principles and Processes of Isolation of Elements",
+          "The p-Block Elements",
+          "The d- and f-Block Elements",
+          "Coordination Compounds",
+          "Haloalkanes and Haloarenes",
+          "Alcohols, Phenols and Ethers",
+          "Aldehydes, Ketones and Carboxylic Acids",
+          "Amines",
+          "Biomolecules",
+          "Polymers",
+          "Chemistry in Everyday Life"
+        ],
+        Biology: [
+          "Reproduction in Organisms",
+          "Sexual Reproduction in Flowering Plants",
+          "Human Reproduction",
+          "Reproductive Health",
+          "Principles of Inheritance and Variation",
+          "Molecular Basis of Inheritance",
+          "Evolution",
+          "Human Health and Disease",
+          "Strategies for Enhancement in Food Production",
+          "Microbes in Human Welfare",
+          "Biotechnology: Principles and Processes",
+          "Biotechnology and its Applications",
+          "Organisms and Populations",
+          "Ecosystem",
+          "Biodiversity and Conservation",
+          "Environmental Issues"
+        ]
+      }
+    };
+
+    // Internal state to track chapter completion
+    const completionState = {};
+
+    let currentClass = "11";
+    let currentSubject = "Math";
+    let currentFilter = "all"; // 'all' | 'completed' | 'pending'
+
+    function initializeCompletionState() {
+      Object.keys(NCERT_DATA).forEach(cls => {
+        completionState[cls] = {};
+        Object.keys(NCERT_DATA[cls]).forEach(sub => {
+          completionState[cls][sub] = new Array(NCERT_DATA[cls][sub].length).fill(false);
+        });
+      });
+    }
+
+    function countTotals() {
+      let total = 0;
+      let done = 0;
+      Object.keys(NCERT_DATA).forEach(cls => {
+        Object.keys(NCERT_DATA[cls]).forEach(sub => {
+          const chapters = NCERT_DATA[cls][sub];
+          const state = completionState[cls][sub] || [];
+          total += chapters.length;
+          done += state.filter(Boolean).length;
+        });
+      });
+      return { total, done };
+    }
+
+    function updateProgressBar() {
+      const { total, done } = countTotals();
+      const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+      const bar = document.getElementById("globalProgressBar");
+      const text = document.getElementById("progressText");
+      const counts = document.getElementById("progressCounts");
+
+      bar.style.width = percent + "%";
+      text.innerHTML = "<strong>" + percent + "%</strong> complete";
+      counts.textContent = `Completed ${done} of ${total} chapters`;
+    }
+
+    function updateChaptersMeta() {
+      const chapters = NCERT_DATA[currentClass][currentSubject] || [];
+      const states = completionState[currentClass][currentSubject] || [];
+      const completedCount = states.filter(Boolean).length;
+      const metaEl = document.getElementById("chaptersMeta");
+      metaEl.textContent = `${chapters.length} chapters · ${completedCount} completed`;
+    }
+
+    function renderChapters() {
+      const list = document.getElementById("chaptersList");
+      list.innerHTML = "";
+
+      const titleEl = document.getElementById("chaptersTitle");
+      titleEl.textContent = `Class ${currentClass} · ${currentSubject}`;
+
+      const chapters = NCERT_DATA[currentClass][currentSubject] || [];
+      const states = completionState[currentClass][currentSubject] || [];
+
+      updateChaptersMeta();
+
+      if (!chapters.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.innerHTML =
+          '<span>✨</span>No chapters defined yet for this subject and class.<br/>Add them in the data object above.';
+        list.appendChild(empty);
+        return;
+      }
+
+      let visibleCount = 0;
+
+      chapters.forEach((chapterTitle, index) => {
+        const isCompleted = !!states[index];
+
+        if (currentFilter === "completed" && !isCompleted) return;
+        if (currentFilter === "pending" && isCompleted) return;
+
+        visibleCount++;
+
+        const row = document.createElement("div");
+        row.className = "chapter-row" + (isCompleted ? " completed" : "");
+        row.dataset.index = index;
+
+        const info = document.createElement("div");
+        info.className = "chapter-info";
+
+        const title = document.createElement("div");
+        title.className = "chapter-title";
+        title.textContent = chapterTitle;
+
+        const sub = document.createElement("div");
+        sub.className = "chapter-sub";
+        sub.textContent = `Chapter ${index + 1}`;
+
+        info.appendChild(title);
+        info.appendChild(sub);
+
+        const statusWrap = document.createElement("div");
+        statusWrap.className = "chapter-status";
+
+        const status = document.createElement("span");
+        status.className = "status-pill" + (isCompleted ? " completed" : "");
+        status.textContent = isCompleted ? "Completed" : "Pending";
+
+        const checkbox = document.createElement("div");
+        checkbox.className = "custom-checkbox" + (isCompleted ? " completed" : "");
+
+        statusWrap.appendChild(status);
+        statusWrap.appendChild(checkbox);
+
+        row.appendChild(info);
+        row.appendChild(statusWrap);
+
+        row.addEventListener("click", () => handleChapterToggle(index));
+
+        list.appendChild(row);
+      });
+
+      if (visibleCount === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        const msg =
+          currentFilter === "completed"
+            ? "No completed chapters in this view yet."
+            : "All chapters are completed for this view.";
+        empty.innerHTML = `<span>🔍</span>${msg}`;
+        list.appendChild(empty);
+      }
+    }
+
+    function handleChapterToggle(index) {
+      const states = completionState[currentClass][currentSubject];
+      states[index] = !states[index];
+      updateProgressBar();
+      renderChapters();
+    }
+
+    function setActiveClassButton(cls) {
+      document.querySelectorAll(".btn-class").forEach(btn => {
+        const match = btn.dataset.class === cls;
+        btn.classList.toggle("active", match);
+        btn.setAttribute("aria-selected", match ? "true" : "false");
+      });
+    }
+
+    function setActiveSubjectButton(sub) {
+      document.querySelectorAll(".btn-subject").forEach(btn => {
+        const match = btn.dataset.subject === sub;
+        btn.classList.toggle("active", match);
+        btn.setAttribute("aria-selected", match ? "true" : "false");
+      });
+    }
+
+    function applyFilter(filter) {
+      if (currentFilter === filter) {
+        currentFilter = "all";
+      } else {
+        currentFilter = filter;
+      }
+
+      const completedBtn = document.getElementById("filterCompletedBtn");
+      const pendingBtn = document.getElementById("filterPendingBtn");
+
+      completedBtn.classList.toggle("active", currentFilter === "completed");
+      pendingBtn.classList.toggle("active", currentFilter === "pending");
+
+      renderChapters();
+    }
+
+    function attachEventListeners() {
+      document.querySelectorAll(".btn-class").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cls = btn.dataset.class;
+          if (cls === currentClass) return;
+          currentClass = cls;
+          setActiveClassButton(cls);
+          currentSubject = "Math";
+          setActiveSubjectButton(currentSubject);
+          currentFilter = "all";
+          document.getElementById("filterCompletedBtn").classList.remove("active");
+          document.getElementById("filterPendingBtn").classList.remove("active");
+          updateProgressBar();
+          renderChapters();
+        });
+      });
+
+      document.querySelectorAll(".btn-subject").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const sub = btn.dataset.subject;
+          if (sub === currentSubject) return;
+          currentSubject = sub;
+          setActiveSubjectButton(sub);
+          renderChapters();
+        });
+      });
+
+      document.getElementById("filterCompletedBtn").addEventListener("click", () => {
+        applyFilter("completed");
+      });
+      document.getElementById("filterPendingBtn").addEventListener("click", () => {
+        applyFilter("pending");
+      });
+    }
+
+    function init() {
+      initializeCompletionState();
+      attachEventListeners();
+      updateProgressBar();
+      renderChapters();
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
